@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: 'How does the AI generate content?',
-    a: 'MarketingTool uses advanced AI models (Claude by Anthropic) optimized for marketing. Each tool has specialized prompts and context for high-quality, platform-specific outputs.'
+    a: 'MarketingTool uses advanced AI models optimized for marketing. Each tool has specialized prompts and context for high-quality, platform-specific outputs.'
   },
   {
     q: 'Is my data secure?',

@@ -124,7 +124,7 @@ function PrivacyPolicy() {
       <Box sx={sectionSx}>
         <Typography variant="h6" sx={h2Sx}>4. Data Sharing</Typography>
         <ul><li><Typography sx={liSx}><strong>Stripe:</strong> Payment processing (PCI DSS Level 1 compliant).</Typography></li>
-        <li><Typography sx={liSx}><strong>Anthropic (Claude):</strong> AI content generation (no personal data sent — only prompts).</Typography></li>
+        <li><Typography sx={liSx}><strong>AI model providers:</strong> AI content generation (no personal data sent — only prompts).</Typography></li>
         <li><Typography sx={liSx}><strong>Matomo:</strong> Self-hosted analytics — no data shared with third parties.</Typography></li></ul>
         <Typography sx={pSx}>We do NOT sell your personal data to anyone. We do NOT share Google Ads or Meta data with advertisers or ad networks.</Typography>
       </Box>

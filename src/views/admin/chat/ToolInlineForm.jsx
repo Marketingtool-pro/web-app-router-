@@ -913,14 +913,14 @@ function ResultSkeleton({ toolSlug }) {
    ═══════════════════════════════════════════════════════════════ */
 
 const MODEL_INFO = {
-  creative: { label: "Claude Sonnet 4", icon: IconBrain, color: "#c084fc", provider: "Anthropic" },
-  research: { label: "Gemini 2.5 Flash", icon: IconEye, color: "#60a5fa", provider: "Google" },
-  coding: { label: "Claude Sonnet 4", icon: IconCode, color: "#34d399", provider: "Anthropic" },
-  image_gen: { label: "DALL-E 3", icon: IconPhoto, color: "#fb923c", provider: "OpenAI" },
-  vision_analysis: { label: "DALL-E 3", icon: IconScan, color: "#f472b6", provider: "OpenRouter" },
-  ocr: { label: "Qwen3-VL", icon: IconScan, color: "#a78bfa", provider: "OpenRouter" },
-  automation: { label: "Llama 3.3 70B", icon: IconRobot, color: "#fbbf24", provider: "Groq" },
-  default: { label: "Claude Sonnet 4", icon: IconBrain, color: "#c084fc", provider: "Anthropic" },
+  creative: { label: "Creative AI", icon: IconBrain, color: "#c084fc", provider: "MarketingTool" },
+  research: { label: "Research AI", icon: IconEye, color: "#60a5fa", provider: "MarketingTool" },
+  coding: { label: "Code AI", icon: IconCode, color: "#34d399", provider: "MarketingTool" },
+  image_gen: { label: "Image AI", icon: IconPhoto, color: "#fb923c", provider: "MarketingTool" },
+  vision_analysis: { label: "Vision AI", icon: IconScan, color: "#f472b6", provider: "MarketingTool" },
+  ocr: { label: "Text Recognition AI", icon: IconScan, color: "#a78bfa", provider: "MarketingTool" },
+  automation: { label: "Automation AI", icon: IconRobot, color: "#fbbf24", provider: "MarketingTool" },
+  default: { label: "MarketingTool AI", icon: IconBrain, color: "#c084fc", provider: "MarketingTool" },
 };
 
 function ModelsUsedStrip({ modelsUsed, latencyMs }) {
@@ -3186,7 +3186,7 @@ function AutomationResults({ response }) {
         </motion.div>
       )}
 
-      {/* ── Suggested Ad Copy (Claude Creative) ── */}
+      {/* ── Suggested Ad Copy (Creative AI) ── */}
       {d.suggestedCopy && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -3232,7 +3232,7 @@ function AutomationResults({ response }) {
         </motion.div>
       )}
 
-      {/* ── Automation Code (Claude Coding) ── */}
+      {/* ── Automation Code (Code AI) ── */}
       {d.automationCode && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -3813,7 +3813,7 @@ function InsightResults({ response }) {
         </motion.div>
       )}
 
-      {/* ── Actionable Copy (Claude Creative) ── */}
+      {/* ── Actionable Copy (Creative AI) ── */}
       {d.actionCopy && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -3852,7 +3852,7 @@ function InsightResults({ response }) {
         </motion.div>
       )}
 
-      {/* ── Analytics Code (Claude Coding) ── */}
+      {/* ── Analytics Code (Code AI) ── */}
       {d.analysisCode && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
