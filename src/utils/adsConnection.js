@@ -31,6 +31,23 @@ export async function connectGoogleAds({ code, redirectUri, userId, appwriteJwt,
   return result;
 }
 
+// Same rule for Facebook: f/tools/fb-ads-connect must confirm the save.
+export async function connectFacebookAds({ accessToken, userId, jwt }, storage = window.localStorage) {
+  const API_BASE = import.meta.env.VITE_WINDMILL_URL || 'https://app.marketingtool.pro';
+  const API_WORKSPACE = import.meta.env.VITE_WINDMILL_WORKSPACE || 'marketingtool-pro';
+  const res = await fetch(`${API_BASE}/api/w/${API_WORKSPACE}/jobs/run_wait_result/p/f/tools/fb-ads-connect`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
+    body: JSON.stringify({ fbAccessToken: accessToken, userId, appwriteJwt: jwt || '' })
+  });
+  const result = await res.json().catch(() => null);
+  if (!res.ok || result?.success !== true) {
+    throw new Error(result?.error || `Server answered ${res.status}`);
+  }
+  storage.setItem('fb_ads_connected', 'true');
+  return result;
+}
+
 // Ask the server (Supabase ad_accounts via f/tools/fetch-connected-accounts)
 // whether this user has any connected ad account. The browser flags alone are
 // wrong for a customer who connected on another device or cleared site data.

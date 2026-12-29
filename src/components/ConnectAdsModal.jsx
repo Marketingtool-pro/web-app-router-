@@ -26,7 +26,7 @@ import {
 
 // @project
 import { logout } from '@/utils/api/auth';
-import { getAppwriteJwt } from '@/utils/api/windmill';
+import { getFreshAppwriteJwt } from '@/utils/api/appwriteJwt';
 import { AUTH_USER_KEY, META_APP_ID } from '@/config';
 import { connectGoogleAds } from '@/utils/adsConnection';
 
@@ -106,12 +106,13 @@ export default function ConnectAdsModal() {
 
           // Only a server-confirmed save closes the hard modal.
           try {
+            const jwt = await getFreshAppwriteJwt();
             await connectGoogleAds({
               code: response.code,
               redirectUri: 'postmessage',
               userId,
-              appwriteJwt: userData?.access_token,
-              authJwt: getAppwriteJwt()
+              appwriteJwt: jwt,
+              authJwt: jwt
             });
           } catch (err) {
             setError(`Google Ads could not be connected: ${err?.message || 'unknown error'}. Please try again.`);

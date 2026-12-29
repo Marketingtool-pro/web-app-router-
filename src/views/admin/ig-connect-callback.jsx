@@ -5,7 +5,7 @@ import { enqueueSnackbar } from "notistack";
 // @project
 import { useAuth } from "@/contexts/AuthContext";
 import Loader from "@/components/Loader";
-import { getAppwriteJwt } from "@/utils/api/windmill";
+import { getFreshAppwriteJwt } from "@/utils/api/appwriteJwt";
 
 export default function IgConnectCallback() {
   const navigate = useNavigate();
@@ -41,15 +41,16 @@ export default function IgConnectCallback() {
           const API_BASE = import.meta.env.VITE_WINDMILL_URL || "https://app.marketingtool.pro";
           const API_WORKSPACE = import.meta.env.VITE_WINDMILL_WORKSPACE || "marketingtool-pro";
 
+          const jwt = await getFreshAppwriteJwt();
           const response = await fetch(
             `${API_BASE}/api/w/${API_WORKSPACE}/jobs/run_wait_result/p/f/tools/instagram-connect`,
             {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${getAppwriteJwt()}`,
+                Authorization: `Bearer ${jwt}`,
               },
-              body: JSON.stringify({ accessToken, userId: user?.id, platform: "instagram", appwriteJwt: getAppwriteJwt() }),
+              body: JSON.stringify({ accessToken, userId: user?.id, platform: "instagram", appwriteJwt: jwt }),
             },
           );
 

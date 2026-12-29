@@ -1,6 +1,6 @@
 /***************************  API SERVICE  ***************************/
 
-import { AUTH_USER_KEY } from '@/config';
+import { getFreshAppwriteJwt } from '@/utils/api/appwriteJwt';
 
 // ZERO TRUST: always route through the VPS 2 nginx proxy, never straight to Windmill.
 // The proxy injects the Windmill token server-side and 403s every non-execution path.
@@ -8,28 +8,13 @@ import { AUTH_USER_KEY } from '@/config';
 const API_BASE = import.meta.env.VITE_WINDMILL_URL || 'https://app.marketingtool.pro';
 const API_WORKSPACE = import.meta.env.VITE_WINDMILL_WORKSPACE || 'marketingtool-pro';
 
-// Get Appwrite JWT to pass to Windmill scripts for validation.
-// Exported so the few components that call Windmill directly use the same source
-// of truth and never reach for a Windmill token.
-export function getAppwriteJwt() {
-  try {
-    const stored = localStorage.getItem(AUTH_USER_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      return parsed?.access_token || '';
-    }
-  } catch {
-    // ignore
-  }
-  return '';
-}
-
 async function apiFetch(path, options = {}) {
   const url = `${API_BASE}/api/w/${API_WORKSPACE}${path}`;
 
   // Inject Appwrite JWT into request body so Windmill scripts can validate it
   let body = options.body ? JSON.parse(options.body) : {};
-  body.appwriteJwt = getAppwriteJwt();
+  const jwt = await getFreshAppwriteJwt();
+  body.appwriteJwt = jwt;
   const bodyStr = JSON.stringify(body);
 
   const timeout = options.timeout || 30000;
@@ -45,7 +30,7 @@ async function apiFetch(path, options = {}) {
         'Content-Type': 'application/json',
         // Appwrite JWT only. Nginx forwards this as X-Appwrite-JWT and replaces
         // Authorization with the Windmill token server-side.
-        Authorization: `Bearer ${getAppwriteJwt()}`,
+        Authorization: `Bearer ${jwt}`,
         ...options.headers
       }
     });
@@ -486,11 +471,11 @@ export async function getRunStatus({ runId }) {
  * @returns {Promise<Object>} Connected accounts list
  */
 export async function fetchConnectedAccounts({ userId }) {
-  // appwriteJwt lets the script derive the user from the token instead of
-  // trusting the userId argument.
+  // apiFetch adds appwriteJwt, so the script derives the user from the token
+  // instead of trusting the userId argument.
   return apiFetch('/jobs/run_wait_result/p/f/tools/fetch-connected-accounts', {
     method: 'POST',
-    body: JSON.stringify({ userId, appwriteJwt: getAppwriteJwt() })
+    body: JSON.stringify({ userId })
   });
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { getAppwriteJwt } from '@/utils/api/windmill';
+import { getFreshAppwriteJwt } from '@/utils/api/appwriteJwt';
 
 // @mui
 import Box from '@mui/material/Box';
@@ -64,12 +64,13 @@ export default function GoogleAdsCallback() {
 
       // Exchange the code on the server; success is shown only when it is confirmed.
       try {
+        const jwt = await getFreshAppwriteJwt();
         await connectGoogleAds({
           code,
           redirectUri: `${window.location.origin}/oauth/google-ads`,
           userId,
-          appwriteJwt: userData?.access_token,
-          authJwt: getAppwriteJwt()
+          appwriteJwt: jwt,
+          authJwt: jwt
         });
       } catch (err) {
         setStatus('error');

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { getAppwriteJwt } from '@/utils/api/windmill';
+import { getFreshAppwriteJwt } from '@/utils/api/appwriteJwt';
+import { connectFacebookAds } from '@/utils/adsConnection';
 
 // @mui
 import Box from '@mui/material/Box';
@@ -55,26 +56,15 @@ export default function FbConnectCallback() {
         return;
       }
 
-      // Save Facebook token locally for later Windmill sync
-      localStorage.setItem('fb_ads_token', accessToken);
-      localStorage.setItem('fb_ads_connected', 'true');
-
-      // Try to sync with Windmill (non-blocking — if it fails, we still proceed)
+      // Save the connection on the server; success is shown only when it is confirmed.
+      // This used to mark Facebook "connected" first and ignore the server's answer.
       try {
-        const API_BASE = import.meta.env.VITE_WINDMILL_URL || 'https://app.marketingtool.pro';
-        const API_WORKSPACE = import.meta.env.VITE_WINDMILL_WORKSPACE || 'marketingtool-pro';
-        const appwriteJwt = userData?.access_token || '';
-
-        fetch(`${API_BASE}/api/w/${API_WORKSPACE}/jobs/run_wait_result/p/f/tools/fb-ads-connect`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${getAppwriteJwt()}`
-          },
-          body: JSON.stringify({ fbAccessToken: accessToken, userId, appwriteJwt })
-        }).catch(() => {});
-      } catch {
-        // Windmill script not ready yet — that's fine
+        const jwt = await getFreshAppwriteJwt();
+        await connectFacebookAds({ accessToken, userId, jwt });
+      } catch (err) {
+        setStatus('error');
+        setError(`Facebook Ads could not be connected: ${err?.message || 'unknown error'}. Please try again.`);
+        return;
       }
 
       setStatus('success');
