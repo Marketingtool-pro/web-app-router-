@@ -20,7 +20,8 @@ import { enqueueSnackbar } from "notistack";
 // @project
 import SettingCard from "@/components/cards/SettingCard";
 import { useAuth } from "@/contexts/AuthContext";
-import { fetchConnectedAccounts, getAppwriteJwt } from "@/utils/api/windmill";
+import { getFreshAppwriteJwt } from '@/utils/api/appwriteJwt';
+import { fetchConnectedAccounts } from '@/utils/api/windmill';
 import { AUTH_USER_KEY } from "@/config";
 import { AvatarSize } from "@/enum";
 import { connectGoogleAds } from "@/utils/adsConnection";
@@ -113,12 +114,13 @@ export default function SettingServiceCard() {
 
           // Exchange the code on the server; report success only when it is confirmed.
           try {
+            const jwt = await getFreshAppwriteJwt();
             await connectGoogleAds({
               code: response.code,
               redirectUri: "postmessage",
               userId,
-              appwriteJwt: userData?.access_token,
-              authJwt: getAppwriteJwt(),
+              appwriteJwt: jwt,
+              authJwt: jwt
             });
           } catch (err) {
             enqueueSnackbar(`Google Ads could not be connected: ${err?.message || "unknown error"}`, { variant: "error" });

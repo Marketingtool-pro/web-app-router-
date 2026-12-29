@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ADS_CONNECTED_KEYS, connectGoogleAds, hasAnyAdsConnection, hasServerAdsConnection } from './adsConnection';
+import { ADS_CONNECTED_KEYS, connectFacebookAds, connectGoogleAds, hasAnyAdsConnection, hasServerAdsConnection } from './adsConnection';
 
 describe('hasAnyAdsConnection', () => {
   beforeEach(() => localStorage.clear());
@@ -75,5 +75,28 @@ describe('connectGoogleAds', () => {
     });
     await expect(connectGoogleAds(args)).rejects.toThrow('502');
     expect(localStorage.getItem('google_ads_connected')).toBeNull();
+  });
+});
+
+describe('connectFacebookAds', () => {
+  const args = { accessToken: 'fb', userId: 'u1', jwt: 'j' };
+  beforeEach(() => localStorage.clear());
+
+  it('marks Facebook connected only when the server confirms the save', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ success: true, accounts_saved: 1 }) }));
+    await connectFacebookAds(args);
+    expect(localStorage.getItem('fb_ads_connected')).toBe('true');
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ fbAccessToken: 'fb', userId: 'u1', appwriteJwt: 'j' });
+    vi.unstubAllGlobals();
+  });
+
+  it('stays disconnected and shows the reason when the server refuses', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ success: false, error: 'Invalid or expired token' }) })
+    );
+    await expect(connectFacebookAds(args)).rejects.toThrow('Invalid or expired token');
+    expect(localStorage.getItem('fb_ads_connected')).toBeNull();
+    vi.unstubAllGlobals();
   });
 });
