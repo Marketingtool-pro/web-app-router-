@@ -48,9 +48,9 @@ export default function IgConnectCallback() {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${jwt}`,
+                Authorization: `Bearer ${jwt}`
               },
-              body: JSON.stringify({ accessToken, userId: user?.id, platform: 'instagram', appwriteJwt: jwt }),
+              body: JSON.stringify({ accessToken, userId: user?.id, platform: 'instagram', appwriteJwt: jwt })
             },
           );
 
