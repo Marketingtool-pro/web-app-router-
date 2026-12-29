@@ -91,7 +91,17 @@ export default function FbConnectCallback() {
 
         {status === 'success' && (
           <>
-            <Box sx={{ width: 56, height: 56, borderRadius: '50%', bgcolor: 'rgba(62,183,94,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Box
+              sx={{
+                width: 56,
+                height: 56,
+                borderRadius: '50%',
+                bgcolor: 'rgba(62,183,94,0.12)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}
+            >
               <Typography sx={{ fontSize: 28 }}>&#10003;</Typography>
             </Box>
             <Typography variant="h6" sx={{ color: '#fff', fontWeight: 600 }}>
@@ -105,8 +115,14 @@ export default function FbConnectCallback() {
 
         {status === 'error' && (
           <>
-            <Alert severity="error" sx={{ borderRadius: 2 }}>{error}</Alert>
-            <Button variant="contained" onClick={() => navigate('/dashboard', { replace: true })} sx={{ bgcolor: '#805AF5', '&:hover': { bgcolor: '#6B44E0' }, textTransform: 'none' }}>
+            <Alert severity="error" sx={{ borderRadius: 2 }}>
+              {error}
+            </Alert>
+            <Button
+              variant="contained"
+              onClick={() => navigate('/dashboard', { replace: true })}
+              sx={{ bgcolor: '#805AF5', '&:hover': { bgcolor: '#6B44E0' }, textTransform: 'none' }}
+            >
               Go to Dashboard
             </Button>
           </>

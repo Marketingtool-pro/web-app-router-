@@ -91,7 +91,10 @@ describe('connectFacebookAds', () => {
   });
 
   it('stays disconnected and shows the reason when the server refuses', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ success: false, error: 'Invalid or expired token' }) }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ success: false, error: 'Invalid or expired token' }) })
+    );
     await expect(connectFacebookAds(args)).rejects.toThrow('Invalid or expired token');
     expect(localStorage.getItem('fb_ads_connected')).toBeNull();
     vi.unstubAllGlobals();

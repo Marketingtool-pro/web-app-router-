@@ -5,7 +5,7 @@ import { enqueueSnackbar } from "notistack";
 // @project
 import { useAuth } from "@/contexts/AuthContext";
 import Loader from "@/components/Loader";
-import { getFreshAppwriteJwt } from "@/utils/api/appwriteJwt";
+import { getFreshAppwriteJwt } from '@/utils/api/appwriteJwt';
 
 export default function IgConnectCallback() {
   const navigate = useNavigate();
@@ -50,7 +50,7 @@ export default function IgConnectCallback() {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${jwt}`,
               },
-              body: JSON.stringify({ accessToken, userId: user?.id, platform: "instagram", appwriteJwt: jwt }),
+              body: JSON.stringify({ accessToken, userId: user?.id, platform: 'instagram', appwriteJwt: jwt }),
             },
           );
 

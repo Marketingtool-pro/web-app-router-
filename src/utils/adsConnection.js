@@ -10,40 +10,35 @@ export function hasAnyAdsConnection(storage = window.localStorage) {
   return ADS_CONNECTED_KEYS.some((key) => storage.getItem(key) === 'true');
 }
 
-// Exchange a Google OAuth code on the server (f/tools/google-ads-connect) and mark
-// Google Ads connected ONLY when the server confirms it saved the account. The
-// script answers { success: true, account_name } or { success: false, error }.
-// Every caller used to set the flag first and ignore the answer, so a failed
-// exchange still closed the hard Connect Ads modal with nothing connected.
-export async function connectGoogleAds({ code, redirectUri, userId, appwriteJwt, authJwt }, storage = window.localStorage) {
+// Run a connect script and accept nothing but a server-confirmed save. The scripts
+// answer { success: true, ... } or { success: false, error }.
+async function runConnectScript(script, args, jwt) {
   const API_BASE = import.meta.env.VITE_WINDMILL_URL || 'https://app.marketingtool.pro';
   const API_WORKSPACE = import.meta.env.VITE_WINDMILL_WORKSPACE || 'marketingtool-pro';
-  const res = await fetch(`${API_BASE}/api/w/${API_WORKSPACE}/jobs/run_wait_result/p/f/tools/google-ads-connect`, {
+  const res = await fetch(`${API_BASE}/api/w/${API_WORKSPACE}/jobs/run_wait_result/p/f/tools/${script}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authJwt}` },
-    body: JSON.stringify({ code, redirectUri, userId, appwriteJwt: appwriteJwt || '' })
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
+    body: JSON.stringify(args)
   });
   const result = await res.json().catch(() => null);
   if (!res.ok || result?.success !== true) {
     throw new Error(result?.error || `Server answered ${res.status}`);
   }
+  return result;
+}
+
+// Exchange a Google OAuth code on the server and mark Google Ads connected ONLY when
+// the server confirms it saved the account. Every caller used to set the flag first
+// and ignore the answer, so a failed exchange still closed the hard Connect Ads modal.
+export async function connectGoogleAds({ code, redirectUri, userId, appwriteJwt, authJwt }, storage = window.localStorage) {
+  const result = await runConnectScript('google-ads-connect', { code, redirectUri, userId, appwriteJwt: appwriteJwt || '' }, authJwt);
   storage.setItem('google_ads_connected', 'true');
   return result;
 }
 
-// Same rule for Facebook: f/tools/fb-ads-connect must confirm the save.
+// Same rule for Facebook.
 export async function connectFacebookAds({ accessToken, userId, jwt }, storage = window.localStorage) {
-  const API_BASE = import.meta.env.VITE_WINDMILL_URL || 'https://app.marketingtool.pro';
-  const API_WORKSPACE = import.meta.env.VITE_WINDMILL_WORKSPACE || 'marketingtool-pro';
-  const res = await fetch(`${API_BASE}/api/w/${API_WORKSPACE}/jobs/run_wait_result/p/f/tools/fb-ads-connect`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
-    body: JSON.stringify({ fbAccessToken: accessToken, userId, appwriteJwt: jwt || '' })
-  });
-  const result = await res.json().catch(() => null);
-  if (!res.ok || result?.success !== true) {
-    throw new Error(result?.error || `Server answered ${res.status}`);
-  }
+  const result = await runConnectScript('fb-ads-connect', { fbAccessToken: accessToken, userId, appwriteJwt: jwt || '' }, jwt);
   storage.setItem('fb_ads_connected', 'true');
   return result;
 }

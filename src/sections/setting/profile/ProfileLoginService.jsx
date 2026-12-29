@@ -20,8 +20,8 @@ import { enqueueSnackbar } from "notistack";
 // @project
 import SettingCard from "@/components/cards/SettingCard";
 import { useAuth } from "@/contexts/AuthContext";
-import { getFreshAppwriteJwt } from "@/utils/api/appwriteJwt";
-import { fetchConnectedAccounts } from "@/utils/api/windmill";
+import { getFreshAppwriteJwt } from '@/utils/api/appwriteJwt';
+import { fetchConnectedAccounts } from '@/utils/api/windmill';
 import { AUTH_USER_KEY } from "@/config";
 import { AvatarSize } from "@/enum";
 import { connectGoogleAds } from "@/utils/adsConnection";
