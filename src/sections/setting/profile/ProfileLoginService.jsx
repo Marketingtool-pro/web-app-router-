@@ -120,7 +120,7 @@ export default function SettingServiceCard() {
               redirectUri: "postmessage",
               userId,
               appwriteJwt: jwt,
-              authJwt: jwt,
+              authJwt: jwt
             });
           } catch (err) {
             enqueueSnackbar(`Google Ads could not be connected: ${err?.message || "unknown error"}`, { variant: "error" });
