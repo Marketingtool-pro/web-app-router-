@@ -41,7 +41,8 @@ export async function hasServerAdsConnection(userId, fetchAccounts) {
     const res = await fetchAccounts({ userId });
     const accounts = Array.isArray(res) ? res : res?.accounts;
     if (!Array.isArray(accounts)) return null;
-    return accounts.length > 0;
+    // A connected Shopify store lives in the same table but is not an ad account.
+    return accounts.some((a) => a.platform !== 'shopify');
   } catch {
     return null;
   }

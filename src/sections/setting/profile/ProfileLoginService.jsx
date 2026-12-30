@@ -24,6 +24,7 @@ import { fetchConnectedAccounts, getAppwriteJwt } from "@/utils/api/windmill";
 import { AUTH_USER_KEY } from "@/config";
 import { AvatarSize } from "@/enum";
 import { connectGoogleAds } from "@/utils/adsConnection";
+import ShopifyConnection from "./ShopifyConnection";
 
 // @assets
 import { IconCheck } from "@tabler/icons-react";
@@ -387,6 +388,10 @@ export default function SettingServiceCard() {
             </Button>
           </Stack>
         </ListItem>
+
+        <Divider />
+
+        <ShopifyConnection />
       </List>
     </SettingCard>
   );

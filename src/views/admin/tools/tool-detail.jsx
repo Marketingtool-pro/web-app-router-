@@ -32,7 +32,7 @@ import {
 
 // @project
 import { getToolBySlug, getRelatedTools } from '@/utils/api/tools';
-import { executeGeneration } from '@/utils/api/windmill';
+import { executeGeneration, runShopifyStoreAudit } from '@/utils/api/windmill';
 import { useAuth } from '@/contexts/AuthContext';
 import { EmptyState, MarkdownRenderer, OutputToolbar, downloadTxt } from '@/components/tool-output';
 
@@ -67,6 +67,9 @@ const getIconImage = (badge) => {
   };
   return iconMap[badge] || '/images/icons/marketing-strategy-3d.png';
 };
+
+// Tools that read the customer's connected account instead of generating from text.
+const CONNECTED_TOOLS = { 'shopify-store-audit': runShopifyStoreAudit };
 
 /***************************  TOOL - FULL PAGE  ***************************/
 
@@ -118,13 +121,20 @@ export default function ToolDetailPage() {
       const additionalInputs = { ...formData };
       delete additionalInputs.mainInput;
 
-      const response = await executeGeneration({
-        toolSlug: tool.slug,
-        toolName: tool.name,
-        mainInput: mainValue,
-        additionalInputs,
-        userId: user?.id || 'anonymous'
-      });
+      const runConnected = CONNECTED_TOOLS[tool.slug];
+      const response = runConnected
+        ? await runConnected({ userId: user?.id, input: mainValue, additionalInputs })
+        : await executeGeneration({
+            toolSlug: tool.slug,
+            toolName: tool.name,
+            mainInput: mainValue,
+            additionalInputs,
+            userId: user?.id || 'anonymous'
+          });
+
+      if (runConnected && response?.success !== true) {
+        throw new Error(response?.error || 'The tool could not finish. Please try again.');
+      }
 
       setResult(typeof response === 'string' ? response : response?.result || JSON.stringify(response, null, 2));
     } catch (err) {

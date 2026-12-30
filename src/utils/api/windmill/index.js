@@ -2381,6 +2381,17 @@ export async function executeShopifyToolV2({ userId, toolSlug, toolName, input, 
 }
 
 /**
+ * Connect, check or disconnect a Shopify store (f/tools/shopify-connect)
+ */
+export async function runShopifyConnect(payload) {
+  return apiFetch('/jobs/run_wait_result/p/f/tools/shopify-connect', {
+    method: 'POST',
+    timeout: 60000,
+    body: JSON.stringify(payload)
+  });
+}
+
+/**
  * Execute Shopify Store Audit
  */
 export async function runShopifyStoreAudit({ userId, input, additionalInputs }) {

@@ -31,6 +31,11 @@ describe('hasServerAdsConnection', () => {
     await expect(hasServerAdsConnection('u1', vi.fn().mockResolvedValue([{ id: 'x' }]))).resolves.toBe(true);
   });
 
+  it('does not count a Shopify store as an ad account', async () => {
+    const accounts = [{ id: 'a.myshopify.com', platform: 'shopify' }];
+    await expect(hasServerAdsConnection('u1', vi.fn().mockResolvedValue({ accounts }))).resolves.toBe(false);
+  });
+
   it('is false when the server returns no accounts', async () => {
     await expect(hasServerAdsConnection('u1', vi.fn().mockResolvedValue({ accounts: [] }))).resolves.toBe(false);
   });

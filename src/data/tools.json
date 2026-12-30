@@ -19206,7 +19206,7 @@
     "name": "Shopify Store Audit",
     "badge": "Shopify",
     "badgeColor": "#95bf47",
-    "description": "AI-powered audit of your Shopify store covering UX, page speed, mobile optimization, trust signals, and conversion bottlenecks.",
+    "description": "Audit of your connected Shopify store: products, stock, search listings, store policies, pages and the live home page, with an action plan.",
     "heroVideo": "/media/videos/e-commerce-online-shopping-4k-2025-12-09-06-33-23-utc.mp4",
     "tabs": [
       {
@@ -19233,7 +19233,7 @@
     "tips": [
       {
         "title": "Store URL",
-        "desc": "Share your Shopify store URL for the AI to audit."
+        "desc": "Connect your store in Settings first. The audit reads the real store data."
       },
       {
         "title": "Pain Points",
@@ -19247,16 +19247,16 @@
     "formFields": [
       {
         "name": "mainInput",
-        "label": "Describe what you need",
+        "label": "Anything to focus on (optional)",
         "type": "textarea",
-        "placeholder": "Describe your Shopify store audit requirements...",
-        "required": true
+        "placeholder": "e.g. We get visitors but few orders",
+        "required": false
       },
       {
         "name": "productName",
-        "label": "Store URL",
+        "label": "Store (only if you connected more than one)",
         "type": "text",
-        "placeholder": "https://yourstore.myshopify.com",
+        "placeholder": "your-store.myshopify.com",
         "required": false
       },
       {

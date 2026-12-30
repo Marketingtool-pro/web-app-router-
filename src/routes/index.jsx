@@ -17,6 +17,7 @@ import NotFoundCatch from "@/components/NotFoundCatch";
 const FbAdsCallbackPage = Loadable(lazy(() => import("@/views/admin/fb-connect-callback")));
 const GoogleAdsCallbackPage = Loadable(lazy(() => import("@/views/admin/google-ads-callback")));
 const IgAdsCallbackPage = Loadable(lazy(() => import("@/views/admin/ig-connect-callback")));
+const ShopifyCallbackPage = Loadable(lazy(() => import("@/views/admin/shopify-connect-callback")));
 const LegalPage = Loadable(lazy(() => import("@/views/legal")));
 
 /***************************  ROUTING RENDER  ***************************/
@@ -51,6 +52,17 @@ const OnboardingRoutes = [
       <AuthProvider>
         <AuthGuard>
           <GoogleAdsCallbackPage />
+        </AuthGuard>
+      </AuthProvider>
+    ),
+  },
+  {
+    path: "/oauth/shopify",
+    errorElement: <ErrorBoundary />,
+    element: (
+      <AuthProvider>
+        <AuthGuard>
+          <ShopifyCallbackPage />
         </AuthGuard>
       </AuthProvider>
     ),
