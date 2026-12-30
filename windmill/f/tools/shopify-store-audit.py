@@ -241,7 +241,7 @@ def ai_summary(store, checks, score, request):
     )
     try:
         url = wmill.get_variable("f/tools/ai_router_url")
-        r = requests.post(f"{url}/generate", json={"task": "creative", "prompt": prompt}, timeout=60)
+        r = requests.post(f"{url}/generate", json={"task": "default", "prompt": prompt}, timeout=60)
         return (r.json().get("response") or "").strip() if r.status_code == 200 else ""
     except Exception as e:
         print(f"[shopify-store-audit] ai router: {type(e).__name__}")
