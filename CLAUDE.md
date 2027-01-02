@@ -922,6 +922,7 @@ reply to the Trust and Safety email.
 ## Verify, never trust a config
 
 Every wrong answer in this project came from trusting a file instead of the running system.
-Before claiming anything works: `curl` the live URL, `ssh` the box, query the database, or
-call the router. A green config proves nothing. Being told you are wrong is not evidence
+Before claiming anything works: open the live page and read its real content (Firecrawl, WebFetch
+or a real browser), `ssh` the box, query the database, or call the router and read the full reply.
+`curl` or a status code is never proof (owner, 3 Dec 2026). A green config proves nothing. Being told you are wrong is not evidence
 that you are — go re-check.

@@ -1,5 +1,7 @@
 # MarketingTool Web Copilot Instructions
 
+Read `CLAUDE.md` in the repo root first. Its rules win if this file disagrees.
+
 ## Build, test, and lint commands
 
 - `npm ci`
@@ -11,9 +13,9 @@
 
 ## High-level architecture
 
-- This repository is the web app repo (`Marketingtool-pro/web-app-router-`). In the local workstation layout, the matching working copy is `/Users/anshsingh/Desktop/Developer/MarketingTool_Web`. The matching phone repo is `Marketingtool-pro/AiMarketingtool-pro-fbaf2fad`, with local working copy `/Users/anshsingh/Desktop/Developer/MarketingTool_Phone`.
+- This repository is the web app repo (`Marketingtool-pro/web-app-router-`, default branch `main`). The phone repo is `Marketingtool-pro/AiMarketingtool-pro-fbaf2fad`, default branch `Master`.
 
-- Treat `/Users/anshsingh/Desktop/Developer` as the single Marketingtool-pro organization workspace root. Keep the phone and web repos as the primary repos in that workspace.
+- On the owner's Mac both repos sit in `~/ai-marketingtool-llc`: `web-app-router-` (web) and `AiMarketingtool-pro-fbaf2fad` (phone). Local copies are often behind GitHub: fetch, then branch from `origin/main`.
 
 - The web app uses a Vite-based React stack and has production-sensitive paid UI/dependency packages in `package.json` including MUI Pro packages. Treat package updates as product-impacting changes rather than casual maintenance edits.
 
@@ -21,9 +23,9 @@
 
 ## Key conventions
 
-- Make code changes in the matching workspace repo folders under `/Users/anshsingh/Desktop/Developer` so web-app work lands in `MarketingTool_Web` and phone-app work lands in `MarketingTool_Phone`.
+- Work on a branch from `origin/main` and open a pull request. Never push straight to `main`.
 
-- Keep both the web repo and the phone repo working trees clean and matched to their GitHub remotes after intended work is complete.
+- The owner's local copies have uncommitted files on purpose. Never `git stash`, `git reset` or `git checkout` over them; use a worktree when you need a clean tree.
 
 - Run a code review on meaningful changes before merge/push. Use the review flow on current diffs as a normal closing step.
 
